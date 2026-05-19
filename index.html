@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neighborhood Navigator — Greenhouse Church</title>
+<style>
+@font-face { font-family:'Gilroy'; src:local('Gilroy-Bold'),local('Gilroy Bold'); font-weight:700; }
+@font-face { font-family:'Gilroy'; src:local('Gilroy-ExtraBold'),local('Gilroy ExtraBold'); font-weight:800; }
+@font-face { font-family:'Gilroy'; src:local('Gilroy-Medium'),local('Gilroy Medium'); font-weight:500; }
+
+:root {
+  --bg:#111; --bg-card:#1a1a1a; --bg-alt:#222;
+  --text:#fff; --text2:#a0a0a0; --text3:#666; --border:#2a2a2a;
+  --green:#3ecfa0; --teal:#2a9d8f; --coral:#e8a87c; --salmon:#d4736e;
+  --blue:#6fb3d2; --ltblue:#a8d8ea; --gold:#d4a574;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;}
+
+/* ══════════ NAVBAR ══════════ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(17,17,17,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 32px;height:56px;display:flex;align-items:center;justify-content:space-between;}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo{width:28px;height:28px;background:var(--green);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--bg);font-family:'Gilroy',sans-serif;}
+.nav-title{font-family:'Gilroy',sans-serif;font-weight:800;font-size:14px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text);}
+.nav-links{display:flex;gap:4px;}
+.nav-link{font-size:13px;font-weight:500;color:var(--text2);text-decoration:none;padding:8px 16px;border-radius:8px;transition:all .2s;letter-spacing:.3px;}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.06);}
+.nav-link.active{color:var(--green);background:rgba(62,207,160,.08);}
+@media(max-width:600px){.nav{padding:0 16px;}.nav-title{font-size:11px;letter-spacing:1.5px;}.nav-link{font-size:12px;padding:6px 10px;}}
+
+/* ══════════ LAYOUT ══════════ */
+.page{max-width:1400px;margin:0 auto;padding:80px 24px 80px;}
+
+/* ══════════ HERO ══════════ */
+.hero{text-align:center;padding:60px 0 48px;position:relative;}
+.hero::after{content:'';display:block;width:80px;height:3px;background:var(--green);margin:32px auto 0;}
+.hero-eyebrow{font-family:'Gilroy',sans-serif;font-weight:700;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--green);margin-bottom:14px;}
+.hero h1{font-family:'Gilroy',sans-serif;font-weight:800;font-size:clamp(36px,6vw,64px);text-transform:uppercase;letter-spacing:2px;line-height:1.08;}
+.hero-sub{font-size:16px;color:var(--text2);margin-top:16px;font-weight:300;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.7;}
+
+/* ══════════ STAT STRIP ══════════ */
+.stat-strip{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;padding:32px 0;margin:0 auto;max-width:900px;}
+.stat-item{text-align:center;min-width:120px;}
+.stat-val{font-family:'Gilroy',sans-serif;font-weight:800;font-size:40px;line-height:1;}
+.stat-val.green{color:var(--green);}.stat-val.coral{color:var(--coral);}.stat-val.blue{color:var(--blue);}
+.stat-lbl{font-size:11px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px;}
+
+/* ══════════ SECTION CARDS ══════════ */
+.section-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:48px;}
+@media(max-width:900px){.section-grid{grid-template-columns:1fr;}}
+
+.section-card{background:var(--bg-card);border-radius:20px;border:1px solid var(--border);overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;display:flex;flex-direction:column;text-decoration:none;color:inherit;cursor:pointer;}
+.section-card:hover{transform:translateY(-4px);border-color:rgba(62,207,160,.3);box-shadow:0 20px 60px rgba(0,0,0,.3);}
+
+.section-card-header{padding:32px 28px 20px;position:relative;overflow:hidden;}
+.section-card-header::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;opacity:.06;}
+.section-card.demo .section-card-header::before{background:linear-gradient(135deg,var(--green),var(--teal));}
+.section-card.faith .section-card-header::before{background:linear-gradient(135deg,var(--coral),var(--salmon));}
+.section-card.persona .section-card-header::before{background:linear-gradient(135deg,var(--blue),var(--teal));}
+
+.section-card-num{font-family:'Gilroy',sans-serif;font-weight:800;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;}
+.section-card.demo .section-card-num{color:var(--green);}
+.section-card.faith .section-card-num{color:var(--coral);}
+.section-card.persona .section-card-num{color:var(--blue);}
+
+.section-card-title{font-family:'Gilroy',sans-serif;font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.section-card-desc{font-size:14px;color:var(--text2);line-height:1.6;font-weight:300;}
+
+.section-card-body{padding:0 28px 28px;flex:1;display:flex;flex-direction:column;}
+
+/* Mini stats inside section cards */
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+.mini-stat{background:var(--bg-alt);border-radius:10px;padding:14px 16px;border:1px solid var(--border);}
+.mini-stat-val{font-family:'Gilroy',sans-serif;font-weight:800;font-size:22px;line-height:1;}
+.mini-stat-lbl{font-size:10px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-top:3px;}
+
+/* Card CTA */
+.section-card-cta{margin-top:auto;padding-top:20px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--green);transition:gap .2s;}
+.section-card:hover .section-card-cta{gap:14px;}
+.section-card.faith .section-card-cta{color:var(--coral);}
+.section-card.persona .section-card-cta{color:var(--blue);}
+
+/* ══════════ INSIGHT BANNER ══════════ */
+.insight{margin-top:48px;background:var(--bg-card);border-radius:20px;padding:36px 40px;border:1px solid var(--border);display:flex;align-items:flex-start;gap:20px;}
+.insight-icon{font-size:32px;flex-shrink:0;line-height:1;}
+.insight-title{font-family:'Gilroy',sans-serif;font-weight:700;font-size:16px;margin-bottom:8px;}
+.insight-body{font-size:14px;color:var(--text2);line-height:1.7;}
+@media(max-width:600px){.insight{flex-direction:column;padding:28px 24px;}}
+
+/* ══════════ FOOTER ══════════ */
+.footer{text-align:center;padding:48px 0 0;border-top:1px solid var(--border);margin-top:64px;}
+.footer p{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);}
+
+/* ══════════ SCROLL REVEAL ══════════ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+
+/* ══════════ COUNT-UP ══════════ */
+.count-up{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;}
+.count-up.counted{opacity:1;transform:translateY(0);}
+
+/* ══════════ HERO ENTRANCE ══════════ */
+.hero .hero-eyebrow{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+.hero h1{opacity:0;transform:translateY(18px);transition:opacity .6s .12s ease,transform .6s .12s ease;}
+.hero .hero-sub{opacity:0;transition:opacity .6s .25s ease;}
+.hero::after{transform:scaleX(0);transition:transform .6s .38s ease;}
+.hero.visible .hero-eyebrow,.hero.visible h1{opacity:1;transform:translateY(0);}
+.hero.visible .hero-sub{opacity:1;}
+.hero.visible::after{transform:scaleX(1);}
+
+/* Section card stagger */
+.section-card{opacity:0;transform:translateY(28px);transition:opacity .5s ease,transform .5s ease,border-color .3s,box-shadow .3s;}
+.section-card.show{opacity:1;transform:translateY(0);}
+.section-card.show:hover{transform:translateY(-4px);}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">N</div>
+    <span class="nav-title">Neighborhood Navigator</span>
+  </a>
+  <div class="nav-links">
+    <a href="demographics.html" class="nav-link">Demographics</a>
+    <a href="religion.html" class="nav-link">Religion</a>
+    <a href="target-personas.html" class="nav-link">Target Personas</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- ══════════ HERO ══════════ -->
+  <div class="hero reveal">
+    <div class="hero-eyebrow">Greenhouse Church · Hub Campus · Gainesville, FL</div>
+    <h1>Neighborhood<br>Navigator</h1>
+    <p class="hero-sub">A data-driven portrait of the community around your campus — who they are, what they believe, and how to reach them.</p>
+  </div>
+
+  <!-- ══════════ KEY STATS ══════════ -->
+  <div class="stat-strip reveal">
+    <div class="stat-item"><div class="stat-val green count-up">97,188</div><div class="stat-lbl">Households</div></div>
+    <div class="stat-item"><div class="stat-val coral count-up">31</div><div class="stat-lbl">Median Age</div></div>
+    <div class="stat-item"><div class="stat-val blue count-up">42%</div><div class="stat-lbl">Religiously Active</div></div>
+    <div class="stat-item"><div class="stat-val green count-up">71%</div><div class="stat-lbl">Digital Natives by 2030</div></div>
+    <div class="stat-item"><div class="stat-val coral count-up">16,560</div><div class="stat-lbl">Target Persona HH</div></div>
+  </div>
+
+  <!-- ══════════ SECTION CARDS ══════════ -->
+  <div class="section-grid" id="sectionGrid">
+
+    <!-- DEMOGRAPHICS -->
+    <a href="demographics.html" class="section-card demo">
+      <div class="section-card-header">
+        <div class="section-card-num">01 · Dashboard</div>
+        <div class="section-card-title">Demographics</div>
+        <div class="section-card-desc">Age, race, education, income, households, and voting patterns across the 0–20 minute drive radius.</div>
+      </div>
+      <div class="section-card-body">
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--green);">83%</div><div class="mini-stat-lbl">within 20 min</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--coral);">57%</div><div class="mini-stat-lbl">Bachelor's +</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--blue);">30,607</div><div class="mini-stat-lbl">K-12 Students</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--gold);">$102K</div><div class="mini-stat-lbl">Median income (inner)</div></div>
+        </div>
+        <div class="section-card-cta">Explore demographics <span>→</span></div>
+      </div>
+    </a>
+
+    <!-- RELIGION -->
+    <a href="religion.html" class="section-card faith">
+      <div class="section-card-header">
+        <div class="section-card-num">02 · Dashboard</div>
+        <div class="section-card-title">Faith & Religion</div>
+        <div class="section-card-desc">Religiosity, traditions, belief trends, and the cultural faith markers that define this mission field.</div>
+      </div>
+      <div class="section-card-body">
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--coral);">58%</div><div class="mini-stat-lbl">Not Religious</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--green);">25%</div><div class="mini-stat-lbl">Evangelical</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--salmon);">−13 pts</div><div class="mini-stat-lbl">Belief in God (07–24)</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--ltblue);">81%</div><div class="mini-stat-lbl">Went to church as kids</div></div>
+        </div>
+        <div class="section-card-cta">Explore religion <span>→</span></div>
+      </div>
+    </a>
+
+    <!-- TARGET PERSONAS -->
+    <a href="target-personas.html" class="section-card persona">
+      <div class="section-card-header">
+        <div class="section-card-num">03 · Dashboard</div>
+        <div class="section-card-title">Target Personas</div>
+        <div class="section-card-desc">Bright Future Families and Gainesville Grace — who they are, what drives them, and how to reach them.</div>
+      </div>
+      <div class="section-card-body">
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--blue);">16,560</div><div class="mini-stat-lbl">BFF Households</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--green);">$110-210K</div><div class="mini-stat-lbl">HH Income</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--coral);">Age 39</div><div class="mini-stat-lbl">"Grace" Persona</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--salmon);">Low</div><div class="mini-stat-lbl">Religious Identity</div></div>
+        </div>
+        <div class="section-card-cta">Explore personas <span>→</span></div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- ══════════ INSIGHT ══════════ -->
+  <div class="insight reveal">
+    <div class="insight-icon">💡</div>
+    <div>
+      <div class="insight-title">The Big Picture</div>
+      <div class="insight-body">
+        Gainesville is young (median age 31), highly educated (57% Bachelor's+), racially diverse, and one of the least religiously active markets of any Greenhouse campus (42% vs. 84% in Birmingham). But 81% of your neighbors went to church growing up and 86% believe in a soul. They're not anti-faith — they're post-church. The opportunity isn't conversion from scratch — it's re-engagement. Meet them where they are: stressed, time-starved families looking for authenticity, community, and something that actually helps their real life.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <div class="footer">
+    <p>Source: Resonance Studios · ESRI · Gallup · Pew Research · Kantar · Federal Election Commission</p>
+  </div>
+
+</div>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(e => {
+  e.forEach(el => { if(el.isIntersecting){ el.target.classList.add('visible'); obs.unobserve(el.target); }});
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Card stagger
+const gridObs = new IntersectionObserver(e => {
+  e.forEach(el => {
+    if(el.isIntersecting){
+      el.target.querySelectorAll('.section-card').forEach((c,i) => {
+        setTimeout(() => c.classList.add('show'), i * 150);
+      });
+      gridObs.unobserve(el.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.section-grid').forEach(el => gridObs.observe(el));
+
+// Count-up
+function countUp(el) {
+  if(el.dataset.done) return;
+  el.dataset.done='1';
+  el.classList.add('counted');
+  const raw = el.textContent.trim();
+  const m = raw.match(/^([^0-9]*)([0-9,]+\.?[0-9]*)(.*)$/);
+  if(!m) return;
+  const [,pre,numStr,suf] = m;
+  const num = parseFloat(numStr.replace(/,/g,''));
+  const hasComma = numStr.includes(',');
+  const isInt = !numStr.includes('.');
+  const dur = 1200;
+  const start = performance.now();
+  function tick(now){
+    const t = Math.min((now-start)/dur,1);
+    const ease = 1-Math.pow(1-t,3);
+    let v = num*ease;
+    if(isInt) v=Math.round(v); else v=v.toFixed((numStr.split('.')[1]||'').length);
+    let d=String(v);
+    if(hasComma) d=Number(d).toLocaleString();
+    el.textContent=pre+d+suf;
+    if(t<1) requestAnimationFrame(tick); else el.textContent=raw;
+  }
+  requestAnimationFrame(tick);
+}
+const cObs = new IntersectionObserver(e => {
+  e.forEach(el => { if(el.isIntersecting){ countUp(el.target); cObs.unobserve(el.target); }});
+}, { threshold: 0.5 });
+document.querySelectorAll('.count-up').forEach(el => cObs.observe(el));
+</script>
+</body>
+</html>

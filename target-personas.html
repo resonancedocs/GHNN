@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greenhouse Church — Key Persona: Bright Future Families</title>
+<style>
+@font-face { font-family:'Gilroy'; src:local('Gilroy-Bold'),local('Gilroy Bold'); font-weight:700; }
+@font-face { font-family:'Gilroy'; src:local('Gilroy-ExtraBold'),local('Gilroy ExtraBold'); font-weight:800; }
+@font-face { font-family:'Gilroy'; src:local('Gilroy-Medium'),local('Gilroy Medium'); font-weight:500; }
+
+:root {
+  --bg:#111; --bg-card:#1a1a1a; --bg-alt:#222; --bg-warm:#f5f0eb;
+  --text:#fff; --text2:#a0a0a0; --text3:#666; --border:#2a2a2a;
+  --green:#3ecfa0; --teal:#2a9d8f; --coral:#e8a87c; --salmon:#d4736e;
+  --blue:#6fb3d2; --ltblue:#a8d8ea; --gold:#d4a574; --rose:#c97b84;
+  --navy:#1a2332;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;padding-top:56px;}
+
+/* ══ NAVBAR ══ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(17,17,17,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 32px;height:56px;display:flex;align-items:center;justify-content:space-between;}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo{width:28px;height:28px;background:var(--green);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--bg);font-family:'Gilroy',sans-serif;}
+.nav-title{font-family:'Gilroy',sans-serif;font-weight:800;font-size:14px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text);}
+.nav-links{display:flex;gap:4px;}
+.nav-link{font-size:13px;font-weight:500;color:var(--text2);text-decoration:none;padding:8px 16px;border-radius:8px;transition:all .2s;letter-spacing:.3px;}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.06);}
+.nav-link.active{color:var(--green);background:rgba(62,207,160,.08);}
+@media(max-width:600px){.nav{padding:0 16px;}.nav-title{font-size:11px;letter-spacing:1.5px;}.nav-link{font-size:12px;padding:6px 10px;}}
+.dash{max-width:1400px;margin:0 auto;padding:40px 24px 80px;}
+
+/* ── Typography ── */
+.st{font-family:'Gilroy','Helvetica Neue',sans-serif;font-weight:800;font-size:clamp(22px,3vw,32px);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.ss{font-size:13px;color:var(--text2);margin-bottom:28px;font-weight:300;}
+.section{margin-top:56px;}
+.label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px;font-weight:500;}
+
+/* ── Grid ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:20px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:20px;}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+@media(min-width:901px) and (max-width:1100px){.g3,.g4{grid-template-columns:1fr 1fr;}}
+
+/* ── Card ── */
+.card{background:var(--bg-card);border-radius:16px;padding:28px;border:1px solid var(--border);transition:transform .2s,border-color .2s;}
+.card:hover{transform:translateY(-2px);border-color:#333;}
+.card-full{grid-column:1/-1;}
+
+/* ── Hero ── */
+.hero{position:relative;border-radius:24px;overflow:hidden;padding:60px 48px;margin-bottom:20px;background:linear-gradient(135deg,#1a1a1a 0%,#0d1f15 50%,#1a1a1a 100%);border:1px solid var(--border);}
+.hero-badge{display:inline-block;font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:6px 14px;border-radius:20px;font-weight:600;background:rgba(62,207,160,.15);color:var(--green);margin-bottom:16px;}
+.hero h1{font-family:'Gilroy',sans-serif;font-weight:800;font-size:clamp(36px,6vw,64px);line-height:1.05;margin-bottom:16px;}
+.hero h1 span{color:var(--green);}
+.hero-desc{font-size:17px;color:var(--text2);max-width:700px;line-height:1.7;font-weight:300;}
+.hero-stats{display:flex;gap:32px;margin-top:32px;flex-wrap:wrap;}
+.hero-stat{text-align:center;}
+.hero-stat-val{font-family:'Gilroy',sans-serif;font-weight:800;font-size:32px;color:var(--green);}
+.hero-stat-lbl{font-size:11px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;}
+
+/* ── Demographic Tags ── */
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.demo-item{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--bg-alt);border-radius:12px;border:1px solid var(--border);}
+.demo-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.demo-item-label{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;}
+.demo-item-value{font-family:'Gilroy',sans-serif;font-weight:700;font-size:16px;margin-top:2px;}
+
+/* ── Motivation Cards ── */
+.motive-card{background:var(--bg-card);border-radius:16px;padding:28px;border:1px solid var(--border);position:relative;overflow:hidden;transition:transform .2s,border-color .2s;}
+.motive-card:hover{transform:translateY(-2px);border-color:var(--green);}
+.motive-num{font-family:'Gilroy',sans-serif;font-weight:800;font-size:48px;color:rgba(62,207,160,.1);position:absolute;top:12px;right:20px;line-height:1;}
+.motive-title{font-family:'Gilroy',sans-serif;font-weight:700;font-size:16px;margin-bottom:8px;color:var(--green);}
+.motive-desc{font-size:14px;color:var(--text2);line-height:1.6;}
+
+/* ── Persona Profile ── */
+.persona-hero{display:grid;grid-template-columns:1fr 1.4fr;gap:0;border-radius:20px;overflow:hidden;margin-bottom:20px;border:1px solid var(--border);}
+@media(max-width:800px){.persona-hero{grid-template-columns:1fr;}}
+.persona-photo{background:var(--bg-warm);display:flex;align-items:center;justify-content:center;min-height:360px;position:relative;overflow:hidden;}
+.persona-avatar{width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--rose));display:flex;align-items:center;justify-content:center;font-size:72px;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.persona-info{background:var(--bg-card);padding:40px 36px;}
+.persona-name{font-family:'Gilroy',sans-serif;font-weight:800;font-size:36px;margin-bottom:4px;}
+.persona-tag{font-size:13px;color:var(--text3);margin-bottom:24px;}
+.persona-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;}
+.pm-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;}
+.pm-value{font-size:15px;font-weight:500;color:var(--text);}
+
+/* ── Story Sections ── */
+.story-card{background:var(--bg-card);border-radius:16px;padding:32px;border:1px solid var(--border);margin-bottom:20px;position:relative;}
+.story-card::before{content:attr(data-num);position:absolute;top:24px;right:28px;font-family:'Gilroy',sans-serif;font-weight:800;font-size:64px;color:rgba(255,255,255,.04);line-height:1;}
+.story-title{font-family:'Gilroy',sans-serif;font-weight:700;font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.story-title .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.story-body{font-size:14px;color:var(--text2);line-height:1.7;}
+
+/* ── Motivation Mix ── */
+.mix-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:700px){.mix-grid{grid-template-columns:1fr;}}
+.mix-item{background:var(--navy);border-radius:14px;padding:24px;text-align:center;border:1px solid rgba(62,207,160,.1);}
+.mix-title{font-family:'Gilroy',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--ltblue);margin-bottom:10px;}
+.mix-level{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;}
+.mix-bar{width:14px;height:28px;border-radius:4px;transition:all .6s;}
+.mix-bar.on-1{background:var(--salmon);}
+.mix-bar.on-2{background:var(--coral);}
+.mix-bar.on-3{background:var(--green);}
+.mix-bar.on-4{background:var(--green);box-shadow:0 0 8px rgba(62,207,160,.4);}
+.mix-bar.off{background:rgba(255,255,255,.08);}
+.mix-label-lvl{font-family:'Gilroy',sans-serif;font-weight:700;font-size:13px;margin-bottom:8px;}
+.mix-desc{font-size:12px;color:var(--text2);line-height:1.5;}
+
+/* ── Communication: Do / Don't ── */
+.comm-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:700px){.comm-grid{grid-template-columns:1fr;}}
+.comm-card{border-radius:14px;padding:28px;border:1px solid var(--border);}
+.comm-card.do{background:rgba(62,207,160,.05);border-color:rgba(62,207,160,.2);}
+.comm-card.dont{background:rgba(212,115,110,.05);border-color:rgba(212,115,110,.2);}
+.comm-card h3{font-family:'Gilroy',sans-serif;font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
+.comm-card.do h3{color:var(--green);}
+.comm-card.dont h3{color:var(--salmon);}
+.comm-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:14px;color:var(--text2);line-height:1.5;}
+.comm-icon{font-size:16px;flex-shrink:0;margin-top:2px;}
+
+/* ── Engagement Strategy ── */
+.strat-card{background:var(--bg-card);border-radius:14px;padding:24px;border:1px solid var(--border);transition:transform .2s,border-color .2s;}
+.strat-card:hover{transform:translateY(-2px);border-color:var(--green);}
+.strat-num{font-family:'Gilroy',sans-serif;font-weight:800;font-size:14px;color:var(--green);margin-bottom:6px;}
+.strat-title{font-family:'Gilroy',sans-serif;font-weight:700;font-size:15px;margin-bottom:8px;}
+.strat-desc{font-size:13px;color:var(--text2);line-height:1.6;}
+
+/* ── Scroll reveal ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── Quote Block ── */
+.quote-block{border-left:3px solid var(--green);padding:20px 24px;margin:20px 0;background:rgba(62,207,160,.04);border-radius:0 12px 12px 0;}
+.quote-block p{font-size:16px;font-style:italic;color:var(--text2);line-height:1.7;}
+.quote-block .attr{font-size:12px;color:var(--text3);margin-top:8px;font-style:normal;text-transform:uppercase;letter-spacing:1px;}
+
+/* ── Race donut mini ── */
+.mini-donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.mini-legend{display:flex;flex-direction:column;gap:4px;}
+.ml-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);}
+.ml-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><div class="nav-logo">N</div><span class="nav-title">Neighborhood Navigator</span></a>
+  <div class="nav-links">
+    <a href="demographics.html" class="nav-link">Demographics</a>
+    <a href="religion.html" class="nav-link">Religion</a>
+    <a href="target-personas.html" class="nav-link active">Target Personas</a>
+  </div>
+</nav>
+
+<div class="dash">
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <div class="hero reveal">
+    <div class="hero-badge">Key Persona</div>
+    <h1>Bright Future<br><span>Families</span></h1>
+    <p class="hero-desc">
+      Married couples in suburban Gainesville with school-aged children. Highly educated, high-earning, digitally connected. They value quality, community, and intentional family life — and they're open to church if it's relevant, relational, and real.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-val">16,560</div><div class="hero-stat-lbl">Households (0–20 min)</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">5,499</div><div class="hero-stat-lbl">Within 10 min</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">11,061</div><div class="hero-stat-lbl">10–20 min ring</div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ DEMOGRAPHICS ═══════════════════ -->
+  <div class="section reveal">
+    <div class="st">Demographics</div>
+    <div class="ss">Who they are at a glance</div>
+
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-icon" style="background:rgba(62,207,160,.12);color:var(--green);">🎂</div>
+        <div><div class="demo-item-label">Median Age</div><div class="demo-item-value">32–44</div></div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-icon" style="background:rgba(232,168,124,.12);color:var(--coral);">💰</div>
+        <div><div class="demo-item-label">Household Income</div><div class="demo-item-value">$110K – $210K</div></div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-icon" style="background:rgba(111,179,210,.12);color:var(--blue);">💍</div>
+        <div><div class="demo-item-label">Relationship</div><div class="demo-item-value">Married</div></div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-icon" style="background:rgba(201,123,132,.12);color:var(--rose);">👧</div>
+        <div><div class="demo-item-label">Children</div><div class="demo-item-value">1–2 (Elementary or younger)</div></div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-icon" style="background:rgba(62,207,160,.12);color:var(--green);">🎓</div>
+        <div><div class="demo-item-label">Education</div><div class="demo-item-value">Bachelor's +</div></div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-icon" style="background:rgba(232,168,124,.12);color:var(--coral);">💼</div>
+        <div><div class="demo-item-label">Occupation</div><div class="demo-item-value">Tech, Healthcare, Education, Mgmt</div></div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-icon" style="background:rgba(111,179,210,.12);color:var(--blue);">👥</div>
+        <div><div class="demo-item-label">Full-Time Workers</div><div class="demo-item-value">2 (dual-income)</div></div>
+      </div>
+      <div class="demo-item">
+        <div class="demo-icon" style="background:rgba(201,123,132,.12);color:var(--rose);">🏡</div>
+        <div><div class="demo-item-label">Residency</div><div class="demo-item-value">5–10 years · Homeowners</div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="label" style="margin-bottom:12px;">Race & Ethnicity</div>
+      <div class="mini-donut">
+        <svg viewBox="0 0 120 120" width="100" height="100">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#f0f0f0" stroke-width="14" stroke-dasharray="173.4 115.6" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="var(--teal)" stroke-width="14" stroke-dasharray="57.8 231.2" stroke-dashoffset="-173.4" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="var(--coral)" stroke-width="14" stroke-dasharray="28.9 260.1" stroke-dashoffset="-231.2" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="var(--ltblue)" stroke-width="14" stroke-dasharray="28.9 260.1" stroke-dashoffset="-260.1" transform="rotate(-90 60 60)"/>
+        </svg>
+        <div class="mini-legend">
+          <div class="ml-item"><span class="ml-dot" style="background:#f0f0f0;"></span> White — ~60%</div>
+          <div class="ml-item"><span class="ml-dot" style="background:var(--teal);"></span> Black — ~20%</div>
+          <div class="ml-item"><span class="ml-dot" style="background:var(--coral);"></span> Hispanic — ~10%</div>
+          <div class="ml-item"><span class="ml-dot" style="background:var(--ltblue);"></span> Asian/Other — ~10%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ MOTIVATIONS ═══════════════════ -->
+  <div class="section reveal">
+    <div class="st">What Drives Them</div>
+    <div class="ss">Five core motivations shaping how these families make decisions</div>
+
+    <div class="g3" style="margin-bottom:0;">
+      <div class="motive-card"><div class="motive-num">01</div><div class="motive-title">Enhanced Quality of Life</div><div class="motive-desc">They prioritize quality in homes, experiences, and education. The best for their family isn't aspirational — it's the standard.</div></div>
+      <div class="motive-card"><div class="motive-num">02</div><div class="motive-title">Community Engagement</div><div class="motive-desc">They're committed to building strong local communities — through neighborhood events, parent networks, and charitable involvement.</div></div>
+      <div class="motive-card"><div class="motive-num">03</div><div class="motive-title">Family Well-Being</div><div class="motive-desc">Their children's education, extracurriculars, and emotional environment are paramount. They invest both money and time heavily here.</div></div>
+    </div>
+    <div class="g2" style="max-width:900px;">
+      <div class="motive-card"><div class="motive-num">04</div><div class="motive-title">Achievement & Success</div><div class="motive-desc">High standards for themselves and their kids. Career advancement, educational accomplishments, and personal goals all matter.</div></div>
+      <div class="motive-card"><div class="motive-num">05</div><div class="motive-title">Active Lifestyle & Travel</div><div class="motive-desc">Physical fitness, family sports, and travel create lasting memories. They see experiences — not stuff — as the real investment.</div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ LIFESTYLE ═══════════════════ -->
+  <div class="section reveal">
+    <div class="st">Lifestyle</div>
+    <div class="ss">How they spend their time, attention, and energy</div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="label" style="margin-bottom:12px;">Daily Rhythm</div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.7;">
+          Life revolves around family routines — school drop-offs, extracurriculars, weekend sports, socializing with other parents. They value experiences over things and are drawn to activities like family travel, community events, and fitness routines that can be done together or carved out for personal renewal.
+        </p>
+      </div>
+      <div class="card">
+        <div class="label" style="margin-bottom:12px;">Technology</div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.7;">
+          Decisively mobile-first. Calendars, team chats, school portals, telehealth, and digital payments keep the household moving. Streaming, podcasts, and audiobooks fill commutes. Social use is purposeful — Instagram and Facebook for family and community; LinkedIn for work. At church, they expect fast, intuitive digital flows — easy sign-ups, QR check-ins — without friction or spam.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ FAITH & IDENTITY ═══════════════════ -->
+  <div class="section reveal">
+    <div class="st">Faith & Identity</div>
+    <div class="ss">Their relationship with church, faith, and self</div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="label" style="margin-bottom:12px;">Religion</div>
+      <p style="font-size:14px;color:var(--text2);line-height:1.7;">
+        Most were raised Christian and still value faith — especially for their children — but do not regularly attend church. They're open to a church that is relational, emotionally safe, and practical: strong kids and student environments, thoughtful teaching tied to real life, and ministries that fit tight schedules. They disengage when church feels politicized, performative, or guilt-driven.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="label" style="margin-bottom:12px;">Self-Identity</div>
+      <p style="font-size:14px;color:var(--text2);line-height:1.7;">
+        They see themselves as competent, responsible parents and good neighbors — aspirational yet grounded. They prize authenticity over flash, excellence over spectacle, and community over cliques. Above all, they want to be the kind of family that shows up for each other and for their community.
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ COMMUNICATION ═══════════════════ -->
+  <div class="section reveal">
+    <div class="st">Communication</div>
+    <div class="ss">What moves them — and what shuts them down</div>
+
+    <div class="comm-grid">
+      <div class="comm-card do">
+        <h3>✓ They're moved by</h3>
+        <div class="comm-item"><span class="comm-icon">→</span> Real stories from people like them</div>
+        <div class="comm-item"><span class="comm-icon">→</span> Messages that speak to parenting, marriage, anxiety, and hope</div>
+        <div class="comm-item"><span class="comm-icon">→</span> Churches that feel emotionally safe and relationally consistent</div>
+        <div class="comm-item"><span class="comm-icon">→</span> Clean, well-designed communication that respects their time</div>
+      </div>
+      <div class="comm-card dont">
+        <h3>✗ They'll tune out</h3>
+        <div class="comm-item"><span class="comm-icon">→</span> Religious jargon and insider language</div>
+        <div class="comm-item"><span class="comm-icon">→</span> Overproduced "show" experiences</div>
+        <div class="comm-item"><span class="comm-icon">→</span> Messaging that feels condescending, political, or overly institutional</div>
+        <div class="comm-item"><span class="comm-icon">→</span> Guilt-driven appeals or heavy-handed emotion</div>
+      </div>
+    </div>
+
+    <div class="quote-block" style="margin-top:20px;">
+      <p>What brings them back isn't tradition — it's relevance. A new kind of experience. A reintroduction to Jesus that meets them in their actual life.</p>
+      <p style="margin-top:12px;font-style:normal;font-weight:500;color:var(--green);">If you can earn their trust, they won't just come back — they'll bring their kids, their neighbors, and the rhythms of their life with them.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ FUTURE GOALS ═══════════════════ -->
+  <div class="section reveal">
+    <div class="st">Future Goals</div>
+    <div class="ss">What they're building toward</div>
+
+    <div class="g4">
+      <div class="card" style="text-align:center;"><div style="font-size:28px;margin-bottom:8px;">🌱</div><div style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:14px;margin-bottom:6px;">Raise Resilient Kids</div><div style="font-size:12px;color:var(--text2);">Confident, grounded, kind</div></div>
+      <div class="card" style="text-align:center;"><div style="font-size:28px;margin-bottom:8px;">💞</div><div style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:14px;margin-bottom:6px;">Strong Marriage</div><div style="font-size:12px;color:var(--text2);">Quality time, depth, partnership</div></div>
+      <div class="card" style="text-align:center;"><div style="font-size:28px;margin-bottom:8px;">⚖️</div><div style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:14px;margin-bottom:6px;">Peace at Home</div><div style="font-size:12px;color:var(--text2);">Momentum without burnout</div></div>
+      <div class="card" style="text-align:center;"><div style="font-size:28px;margin-bottom:8px;">🏘️</div><div style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:14px;margin-bottom:6px;">Trusted Village</div><div style="font-size:12px;color:var(--text2);">Community they can lean on</div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ BRAND ENGAGEMENT ═══════════════════ -->
+  <div class="section reveal">
+    <div class="st">Brand Engagement Strategy</div>
+    <div class="ss">How to reach and hold this audience</div>
+
+    <div class="g3" style="margin-bottom:0;">
+      <div class="strat-card"><div class="strat-num">01</div><div class="strat-title">Family Connection & Belonging</div><div class="strat-desc">Center messaging around shared experiences, community support, and activities that strengthen family bonds — at home and in church.</div></div>
+      <div class="strat-card"><div class="strat-num">02</div><div class="strat-title">Stability + Fresh Perspective</div><div class="strat-desc">Position the church as a trusted foundation offering spiritual consistency, while presenting it as modern, relevant, and responsive to today's needs.</div></div>
+      <div class="strat-card"><div class="strat-num">03</div><div class="strat-title">Practical Real-Life Impact</div><div class="strat-desc">Speak to the challenges families face — stress, time, finances — and show how faith, community, and programming offer meaningful support.</div></div>
+    </div>
+    <div class="g2" style="max-width:900px;">
+      <div class="strat-card"><div class="strat-num">04</div><div class="strat-title">Quality Through Simplicity</div><div class="strat-desc">Keep communication clean, visually appealing, and easy to navigate. Prioritize authenticity, warmth, and value over hype.</div></div>
+      <div class="strat-card"><div class="strat-num">05</div><div class="strat-title">Aspirational Alignment</div><div class="strat-desc">Reflect their aspirations for growth, balance, and better living — through curated events, parenting resources, and enrichment that feels aligned with who they are.</div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ DIVIDER ═══════════════════ -->
+  <div style="text-align:center;padding:48px 0;margin-top:40px;">
+    <div style="width:80px;height:3px;background:var(--coral);margin:0 auto 24px;"></div>
+    <div style="font-family:'Gilroy',sans-serif;font-weight:800;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--coral);">Meet the Persona</div>
+  </div>
+
+  <!-- ═══════════════════ GAINESVILLE GRACE ═══════════════════ -->
+  <div class="persona-hero reveal">
+    <div class="persona-photo">
+      <div class="persona-avatar">👩‍💼</div>
+    </div>
+    <div class="persona-info">
+      <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--coral);margin-bottom:6px;font-weight:600;">Bright Future Families · Representative</div>
+      <div class="persona-name">Gainesville Grace</div>
+      <div class="persona-tag">Healthcare project manager · Married mom of two · Suburban homeowner</div>
+      <div class="persona-meta">
+        <div><div class="pm-label">Age</div><div class="pm-value">39</div></div>
+        <div><div class="pm-label">Children</div><div class="pm-value">2 (ages 4 & 6)</div></div>
+        <div><div class="pm-label">Education</div><div class="pm-value">Bachelor's +</div></div>
+        <div><div class="pm-label">Income</div><div class="pm-value">$140,000</div></div>
+        <div><div class="pm-label">Religion</div><div class="pm-value" style="color:var(--coral);">Christian, Not Active</div></div>
+        <div><div class="pm-label">Politics</div><div class="pm-value">Moderate</div></div>
+        <div><div class="pm-label">Class</div><div class="pm-value">Upper-Middle</div></div>
+        <div><div class="pm-label">Residency</div><div class="pm-value">Homeowner · 5 years</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grace's Story -->
+  <div class="section reveal">
+    <div class="st">Her Story</div>
+    <div class="ss">The life, pressures, and faith journey behind the data</div>
+
+    <div class="story-card" data-num="01">
+      <div class="story-title"><span class="dot" style="background:var(--green);"></span> Quality Education & Safety</div>
+      <div class="story-body">Education is a top priority. Grace carefully chooses her children's school and actively seeks educational opportunities that will help them excel. She's committed to a safe, family-friendly environment — she chose their community specifically for its low crime rates and welcoming atmosphere for raising children.</div>
+    </div>
+
+    <div class="story-card" data-num="02">
+      <div class="story-title"><span class="dot" style="background:var(--coral);"></span> Community & Family Role</div>
+      <div class="story-body">Grace is an active member of her local community — neighborhood associations, community events, collaborating with other parents. She juggles multiple full-time roles: mom, house manager, and professional. She runs the family schedule, packs lunches, and oversees the kids' education, all while advancing her career.</div>
+    </div>
+
+    <div class="story-card" data-num="03">
+      <div class="story-title"><span class="dot" style="background:var(--salmon);"></span> The Weight She Carries</div>
+      <div class="story-body">She's often overwhelmed by her responsibilities, leaving her feeling drained, inadequate, and isolated. While her marriage is stable, she and her husband are beginning to grow apart due to lack of quality time and financial strain. Her lifestyle leaves little room for personal care — health, spirituality, rest. Friendships drift. Loneliness compounds. Anxiety builds.</div>
+    </div>
+
+    <div class="story-card" data-num="04">
+      <div class="story-title"><span class="dot" style="background:var(--blue);"></span> Her Relationship with Faith</div>
+      <div class="story-body">
+        Grace considers trying church again from time to time, but it would have to be very different from her past experiences. Her childhood church wasn't harmful — it just felt dull and disconnected from real life. She still sees faith as important, especially for her kids, yet she isn't convinced church is essential.
+        <br><br>
+        Her roadblocks: politics (she doesn't want to be associated with hard-right Christians), her spouse (shows little interest), and her kids (old enough to resist). For now, her spiritual growth comes through voices outside the church — authors and thought leaders who offer wisdom, emotional health, and purpose that feel more relevant than what she remembers from church.
+      </div>
+    </div>
+  </div>
+
+  <!-- Motivation Mix -->
+  <div class="section reveal">
+    <div class="st">Motivation Mix</div>
+    <div class="ss">Psychographic profile — Kantar data</div>
+
+    <div class="mix-grid">
+      <div class="mix-item">
+        <div class="mix-title">Continuous Learner</div>
+        <div class="mix-level"><div class="mix-bar on-3"></div><div class="mix-bar on-3"></div><div class="mix-bar on-4"></div></div>
+        <div class="mix-label-lvl" style="color:var(--green);">Very High+</div>
+        <div class="mix-desc">Seeking opportunities to learn new skills or advance personal growth</div>
+      </div>
+      <div class="mix-item">
+        <div class="mix-title">Appearance</div>
+        <div class="mix-level"><div class="mix-bar on-3"></div><div class="mix-bar on-3"></div><div class="mix-bar on-4"></div></div>
+        <div class="mix-label-lvl" style="color:var(--green);">Very High+</div>
+        <div class="mix-desc">Outer appearance as primary identity; seeking style-driven products</div>
+      </div>
+      <div class="mix-item">
+        <div class="mix-title">Health Commitment</div>
+        <div class="mix-level"><div class="mix-bar on-3"></div><div class="mix-bar on-3"></div><div class="mix-bar on-4"></div></div>
+        <div class="mix-label-lvl" style="color:var(--green);">Very High+</div>
+        <div class="mix-desc">Proactively pursuing a healthy lifestyle and seeking brands that enable well-being</div>
+      </div>
+      <div class="mix-item">
+        <div class="mix-title">Tech Adopter</div>
+        <div class="mix-level"><div class="mix-bar on-3"></div><div class="mix-bar on-3"></div><div class="mix-bar off"></div></div>
+        <div class="mix-label-lvl" style="color:var(--ltblue);">High</div>
+        <div class="mix-desc">Wanting sophisticated digital solutions; finds new tech easy and intuitive</div>
+      </div>
+      <div class="mix-item">
+        <div class="mix-title">Financial Optimism</div>
+        <div class="mix-level"><div class="mix-bar on-3"></div><div class="mix-bar on-3"></div><div class="mix-bar off"></div></div>
+        <div class="mix-label-lvl" style="color:var(--ltblue);">High</div>
+        <div class="mix-desc">Feeling financially secure and in control of their financial future</div>
+      </div>
+      <div class="mix-item">
+        <div class="mix-title">Cultural Exploration</div>
+        <div class="mix-level"><div class="mix-bar on-3"></div><div class="mix-bar on-3"></div><div class="mix-bar off"></div></div>
+        <div class="mix-label-lvl" style="color:var(--ltblue);">High</div>
+        <div class="mix-desc">Seeking cultural experiences and acknowledging other cultures' influence</div>
+      </div>
+      <div class="mix-item">
+        <div class="mix-title">Religious Identity</div>
+        <div class="mix-level"><div class="mix-bar on-1"></div><div class="mix-bar off"></div><div class="mix-bar off"></div></div>
+        <div class="mix-label-lvl" style="color:var(--salmon);">Low</div>
+        <div class="mix-desc">Turning to faith and religion to guide decisions in one's life</div>
+      </div>
+      <div class="mix-item">
+        <div class="mix-title">Cultural Connection</div>
+        <div class="mix-level"><div class="mix-bar on-1"></div><div class="mix-bar off"></div><div class="mix-bar off"></div></div>
+        <div class="mix-label-lvl" style="color:var(--salmon);">Low</div>
+        <div class="mix-desc">Wanting to celebrate and express one's cultural heritage or background</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div style="display:flex;align-items:flex-start;gap:16px;">
+        <div style="font-size:28px;line-height:1;">🎯</div>
+        <div>
+          <div style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:16px;margin-bottom:6px;">The Pattern That Matters</div>
+          <p style="font-size:14px;color:var(--text2);line-height:1.7;">
+            Grace scores "Very High" on learning, health, and appearance — and "Low" on religious identity. She's deeply motivated by growth and self-improvement. She just doesn't think church is the place to find it. The messaging opportunity: position Greenhouse as the place where personal growth, family health, and real community actually happen — without the baggage she associates with "church."
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <div style="text-align:center;padding:48px 0 0;border-top:1px solid var(--border);margin-top:60px;">
+    <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);">Source: Resonance Studios · ESRI · Kantar · Form and Function Media</p>
+  </div>
+
+</div>
+
+<script>
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');});},{threshold:.1});
+reveals.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
